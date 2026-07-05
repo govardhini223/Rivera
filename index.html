@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rivora SmartWater — Futuristic Slide Editor</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Controls -->
+    <aside class="control-panel" id="controlPanel">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 12H5V20H10V14H14V20H19V12H22L12 2Z" fill="url(#logoGlow)" />
+            <defs>
+              <linearGradient id="logoGlow" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f2fe"/>
+                <stop offset="100%" stop-color="#4facfe"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">RIVORA <span class="accent-text">STUDIO</span></span>
+        </div>
+        <button class="toggle-sidebar" id="closeSidebar" aria-label="Collapse panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="scrollable-content">
+        <!-- Section: Content -->
+        <section class="control-section">
+          <h3><span class="section-badge">01</span> Slide Content</h3>
+          <div class="input-group">
+            <label for="inputTitle">Title</label>
+            <input type="text" id="inputTitle" value="HYDRO-INTELLIGENCE" placeholder="Enter title...">
+          </div>
+          <div class="input-group">
+            <label for="inputSubtitle">Subtitle</label>
+            <textarea id="inputSubtitle" placeholder="Enter subtitle..." rows="2">AI-Driven Precision Irrigation & Sustainable Water Distribution Networks</textarea>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="inputPresenter">Presenter</label>
+              <input type="text" id="inputPresenter" value="Team Rivora" placeholder="Presenter...">
+            </div>
+            <div class="input-group">
+              <label for="inputDate">Date / Venue</label>
+              <input type="text" id="inputDate" value="Q3 2026 Proposal" placeholder="Date...">
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Typography -->
+        <section class="control-section">
+          <h3><span class="section-badge">02</span> Typography</h3>
+          <div class="input-group">
+            <label for="fontSelect">Font Family</label>
+            <select id="fontSelect">
+              <option value="'Outfit', sans-serif" selected>Outfit (Modern / High Tech)</option>
+              <option value="'Syne', sans-serif">Syne (Geometric / Bold)</option>
+              <option value="'Inter', sans-serif">Inter (Clean / Minimalist)</option>
+              <option value="'Playfair Display', serif">Playfair Display (Elegant Serif)</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="titleSize">Title Size (vw)</label>
+              <input type="range" id="titleSize" min="2" max="6.5" step="0.1" value="4.2">
+            </div>
+            <div class="input-group">
+              <label for="titleSpacing">Letter Spacing (em)</label>
+              <input type="range" id="titleSpacing" min="-0.05" max="0.3" step="0.01" value="0.05">
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="textGlow">Text Glow</label>
+              <input type="range" id="textGlow" min="0" max="4" step="0.5" value="1.5">
+            </div>
+            <div class="input-group">
+              <label for="textColor">Text Color Theme</label>
+              <select id="textColor">
+                <option value="white" selected>Crystal White</option>
+                <option value="cyan">Cyan Aqua</option>
+                <option value="emerald">Emerald Mint</option>
+                <option value="gold">Nebula Gold</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Title Card Style -->
+        <section class="control-section">
+          <h3><span class="section-badge">03</span> Title Card (Glassmorphism)</h3>
+          <div class="toggle-group">
+            <label class="switch-container">
+              <input type="checkbox" id="toggleCard" checked>
+              <span class="switch-slider"></span>
+            </label>
+            <span class="toggle-label">Enable Backing Card</span>
+          </div>
+          <div class="card-controls-subset" id="cardControlsSubset">
+            <div class="input-row">
+              <div class="input-group">
+                <label for="cardBlur">Blur (px)</label>
+                <input type="range" id="cardBlur" min="0" max="30" value="16">
+              </div>
+              <div class="input-group">
+                <label for="cardOpacity">Opacity</label>
+                <input type="range" id="cardOpacity" min="0.05" max="0.5" step="0.01" value="0.18">
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <label for="cardRadius">Corner Radius (px)</label>
+                <input type="range" id="cardRadius" min="0" max="40" value="24">
+              </div>
+              <div class="input-group">
+                <label for="cardWidth">Card Max Width (%)</label>
+                <input type="range" id="cardWidth" min="50" max="95" value="80">
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="glowColor">Card Border Glow</label>
+              <select id="glowColor">
+                <option value="rgba(0, 242, 254, 0.45)" selected>Cyan (#00f2fe)</option>
+                <option value="rgba(16, 185, 129, 0.45)">Emerald (#10b981)</option>
+                <option value="rgba(255, 255, 255, 0.25)">Pure Ice (#ffffff)</option>
+                <option value="rgba(245, 158, 11, 0.45)">Amber Gold (#f59e0b)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Tech Overlays -->
+        <section class="control-section">
+          <h3><span class="section-badge">04</span> Tech Overlays</h3>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="overlayVignette">Ambient Vignette</label>
+              <input type="range" id="overlayVignette" min="0" max="1" step="0.1" value="0.5">
+            </div>
+            <div class="input-group">
+              <label for="overlayGrid">Scanner Grid</label>
+              <input type="range" id="overlayGrid" min="0" max="0.8" step="0.05" value="0.15">
+            </div>
+          </div>
+          <div class="toggle-group">
+            <label class="switch-container">
+              <input type="checkbox" id="toggleNodes" checked>
+              <span class="switch-slider"></span>
+            </label>
+            <span class="toggle-label">Show IoT Sensor Nodes</span>
+          </div>
+          <div class="toggle-group">
+            <label class="switch-container">
+              <input type="checkbox" id="toggleScanner" checked>
+              <span class="switch-slider"></span>
+            </label>
+            <span class="toggle-label">Animate Flow Lines</span>
+          </div>
+        </section>
+
+        <!-- Section: Canvas Size Config -->
+        <section class="control-section">
+          <h3><span class="section-badge">05</span> Export Engine</h3>
+          <div class="export-actions">
+            <button class="btn btn-primary" id="btnExport">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export Slide (PNG)
+            </button>
+            <button class="btn btn-secondary" id="btnFullscreen">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+              </svg>
+              Present Fullscreen
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Press <kbd>Esc</kbd> to exit Presentation Mode</p>
+      </div>
+    </aside>
+
+    <!-- Slide Preview Container -->
+    <main class="preview-area">
+      <!-- Top Workspace Nav -->
+      <header class="workspace-header">
+        <button class="toggle-sidebar-btn" id="openSidebar" style="display: none;" aria-label="Expand panel">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="workspace-title">
+          <h2>Futuristic Slide Composer</h2>
+          <span class="workspace-subtitle">High-fidelity 16:9 dynamic mockup preview</span>
+        </div>
+        <div class="workspace-actions">
+          <span class="status-indicator">
+            <span class="status-dot"></span> Active Preview
+          </span>
+        </div>
+      </header>
+
+      <!-- Preview Canvas Aspect Ratio Frame -->
+      <div class="slide-aspect-ratio-frame" id="slideFrame">
+        <!-- Actual Slide -->
+        <div class="slide-wrapper" id="slide">
+          
+          <!-- Background image container -->
+          <div class="slide-background" style="background-image: url('presentation_cover_background.png');"></div>
+          
+          <!-- Tech grid overlay -->
+          <div class="slide-grid-overlay" id="gridOverlay"></div>
+          
+          <!-- Ambient Vignette Overlay -->
+          <div class="slide-vignette-overlay" id="vignetteOverlay"></div>
+
+          <!-- Futuristic Scan line animation -->
+          <div class="slide-scanner-line" id="scannerLine"></div>
+
+          <!-- Flowing digital light paths -->
+          <svg class="slide-flow-paths" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <path class="flow-path flow-path-1" d="M375,160 Q480,290 490,460 T250,830" fill="none" stroke="rgba(0,242,254,0.45)" stroke-width="1.5" stroke-dasharray="8 12" />
+            <path class="flow-path flow-path-2" d="M490,460 Q600,530 680,480 T990,610" fill="none" stroke="rgba(16,185,129,0.45)" stroke-width="1.5" stroke-dasharray="6 10" />
+            <path class="flow-path flow-path-3" d="M630,550 Q750,700 990,920" fill="none" stroke="rgba(0,242,254,0.4)" stroke-width="1.5" stroke-dasharray="10 15" />
+          </svg>
+
+          <!-- IoT Sensor Nodes -->
+          <div class="iot-nodes-container" id="iotNodes">
+            <div class="iot-node" style="top: 15%; left: 20%;" data-sensor="SYS-SAT1" data-info="Holographic Satellite Uplink: Active<br>Signal Strength: 98.4%<br>Latency: 4.8ms">
+              <span class="node-ripple"></span>
+              <span class="node-dot"></span>
+            </div>
+            <div class="iot-node" style="top: 36%; left: 87%;" data-sensor="SYS-SAT2" data-info="Telemetry Relay Node B: Link established<br>Sub-surface moisture telemetry streaming">
+              <span class="node-ripple"></span>
+              <span class="node-dot"></span>
+            </div>
+            <div class="iot-node" style="top: 53%; left: 13%;" data-sensor="NODE-W03" data-info="Irrigation Node Alpha-3<br>Pressure: 4.2 Bar (Optimal)<br>Flow Rate: 420 L/min<br>AI Actuator State: Autonomous Open">
+              <span class="node-ripple"></span>
+              <span class="node-dot"></span>
+            </div>
+            <div class="iot-node" style="top: 72%; left: 52%;" data-sensor="NODE-W12" data-info="Smart Canal Node Delta-2<br>Water Velocity: 1.4 m/s<br>Turbidity Index: 1.2 NTU<br>AI Gate Control: 65% Raised">
+              <span class="node-ripple"></span>
+              <span class="node-dot"></span>
+            </div>
+            <div class="iot-node" style="top: 58%; left: 63%;" data-sensor="SOIL-S9" data-info="Precision Agricultural Grid E5<br>Soil Temperature: 22.4°C<br>Volumetric Water Content: 32% (Ideal)<br>Nitrogen Level: 92 ppm">
+              <span class="node-ripple"></span>
+              <span class="node-dot"></span>
+            </div>
+            <div class="iot-node" style="top: 84%; left: 83%;" data-sensor="SOIL-S10" data-info="Precision Agricultural Grid F9<br>Soil Temperature: 21.9°C<br>Volumetric Water Content: 29%<br>Dynamic Irrigation Active">
+              <span class="node-ripple"></span>
+              <span class="node-dot"></span>
+            </div>
+          </div>
+
+          <!-- Node Telemetry Tooltip glass card -->
+          <div class="telemetry-tooltip" id="telemetryTooltip">
+            <div class="tooltip-header">
+              <span class="tooltip-title" id="tooltipTitle">NODE-W03</span>
+              <span class="tooltip-badge">Live IoT Feedback</span>
+            </div>
+            <p class="tooltip-body" id="tooltipBody">Sensor Telemetry Online</p>
+          </div>
+
+          <!-- Glassmorphic Cover Title Card -->
+          <div class="cover-card-container" id="coverCardContainer">
+            <div class="cover-card" id="coverCard">
+              <div class="card-inner-glow"></div>
+              
+              <!-- Subtle technological framing line -->
+              <div class="card-decor-line top-left"></div>
+              <div class="card-decor-line top-right"></div>
+              <div class="card-decor-line bottom-left"></div>
+              <div class="card-decor-line bottom-right"></div>
+
+              <!-- Main Slide Header Section -->
+              <div class="slide-header-content">
+                <span class="slide-tagline">
+                  <span class="tag-glow"></span>
+                  AI & SUSTAINABILITY INITIATIVE
+                </span>
+                
+                <!-- Title (directly editable) -->
+                <h1 id="slideTitle" contenteditable="true" spellcheck="false">HYDRO-INTELLIGENCE</h1>
+                
+                <!-- Divider line -->
+                <div class="slide-divider"></div>
+                
+                <!-- Subtitle (directly editable) -->
+                <p id="slideSubtitle" contenteditable="true" spellcheck="false">AI-Driven Precision Irrigation & Sustainable Water Distribution Networks</p>
+              </div>
+
+              <!-- Presentation Details -->
+              <div class="slide-meta-row">
+                <div class="meta-item">
+                  <span class="meta-label">PRESENTER</span>
+                  <span class="meta-val" id="slidePresenter" contenteditable="true" spellcheck="false">Team Rivora</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">PROJECT SCOPE</span>
+                  <span class="meta-val" id="slideDate" contenteditable="true" spellcheck="false">Q3 2026 Proposal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Script for interactivity and HTML2Canvas export (using local canvas drawing method for accurate high-res renders) -->
+  <script src="app.js"></script>
+</body>
+</html>
